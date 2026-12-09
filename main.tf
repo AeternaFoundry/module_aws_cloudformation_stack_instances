@@ -31,5 +31,14 @@ resource "aws_cloudformation_stack_instances" "cloudformation_stack_instances" {
       region_order                 = operation_preferences.value.region_order
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
